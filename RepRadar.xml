@@ -1,0 +1,30 @@
+<Ui xmlns="http://www.blizzard.com/wow/ui/"
+   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+   xsi:schemaLocation="http://www.blizzard.com/wow/ui/ ..\FrameXML\UI.xsd">
+
+    <!--
+        Bare frame — all textures (circle, glow, badge) created in OnLoad via Lua
+        using CreateTexture + CreateMaskTexture for proper soft-edge circles.
+    -->
+    <Frame name="RepRadar_MapPinTemplate" mixin="RepRadar_MapPinMixin" virtual="true">
+        <Size x="32" y="32"/>
+        <Scripts>
+            <OnLoad method="OnLoad"/>
+            <OnEnter method="OnMouseEnter"/>
+            <OnLeave method="OnMouseLeave"/>
+        </Scripts>
+    </Frame>
+
+    <!-- Settings Panel — Backdrop applied in Lua (BackdropTemplate + SetBackdrop) -->
+    <Frame name="RepRadar_SettingsFrame" parent="UIParent" movable="true"
+           enableMouse="true" hidden="true" frameStrata="HIGH"
+           inherits="BackdropTemplate">
+        <Size x="400" y="500"/>
+        <Anchors><Anchor point="CENTER"/></Anchors>
+        <Scripts>
+            <OnDragStart method="StartMoving"/>
+            <OnDragStop method="StopMovingOrSizing"/>
+        </Scripts>
+    </Frame>
+
+</Ui>

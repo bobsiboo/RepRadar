@@ -1,0 +1,15 @@
+## Interface: 120001
+## Title: |cff00ccffRepRadar|r
+## Notes: Tracks reputation-rewarding quests across all characters. Map pins, quest log highlights, and cross-character completion status.
+## Author: You
+## Version: 2.0.0
+## SavedVariables: RepRadar_AccountData
+## SavedVariablesPerCharacter: RepRadar_CharData
+
+RepRadar.xml
+Database.lua
+Core.lua
+MapPins.lua
+QuestLogHook.lua
+Toggles.lua
+UI.lua
